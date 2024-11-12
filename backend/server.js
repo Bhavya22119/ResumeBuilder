@@ -21,13 +21,6 @@ app.use("/api", resumeRouter);
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-
-app.use(express.static(path.join(__dirname, "../frontend/dist")));
-app.get("*", (req,res)=>{
-    res.sendFile(path.resolve(__dirname, '../frontend/dist', 'index.html'));
-})
-
-
 app.listen(PORT, async()=>{
     await connection();
     console.log("Server started");
